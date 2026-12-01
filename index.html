@@ -79,16 +79,16 @@
   }
   .wolk img { width: 100%; height: auto; display: block; }
   .wolk span {
-    position: absolute; left: var(--label-x, 50%); bottom: calc(100% + .15em); transform: translateX(-50%);
+    position: absolute; left: var(--label-x, 50%); bottom: 100%; transform: translateX(-50%);
     font-family: var(--sans); font-size: clamp(.82rem, 1.25vw, 1.25rem); letter-spacing: .08em;
-    color: var(--or-clair); white-space: nowrap; padding: .35em .6em;
+    color: var(--or-clair); white-space: nowrap; padding: 0 .6em .45em; line-height: 1;
     transition: color .3s ease;
   }
   .wolk:hover span, .wolk:focus-visible span { color: #fff6d8; }
   .wolk:hover img, .wolk:focus-visible img { filter: brightness(1.08); }
-  .wolk:nth-child(1) { --duur: 24s; --start: -6s; --label-x: 42%; }
-  .wolk:nth-child(2) { --duur: 19s; --start: -11s; }
-  .wolk:nth-child(3) { --duur: 28s; --start: -3s; }
+  .wolk:nth-child(1) { --duur: 24s; --start: -6s; --label-x: 15.5%; }
+  .wolk:nth-child(2) { --duur: 19s; --start: -11s; --label-x: 23.6%; }
+  .wolk:nth-child(3) { --duur: 28s; --start: -3s; --label-x: 41.7%; }
   @keyframes drijf { from { translate: -1.4vw 0; } to { translate: 1.4vw -.3vw; } }
   @keyframes verschijn-wolk { from { opacity: 0; } to { opacity: 1; } }
 
