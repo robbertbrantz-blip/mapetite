@@ -1,73 +1,312 @@
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>mapetite — handgevonden schelpen van de Normandische kust</title>
-<meta name="description" content="Handgevonden schelpen van de kust van Normandië. Binnenkort meer.">
+<title>mapetite — coquillages de la côte normande</title>
+<meta name="description" content="Poissons et papillons composés de coquillages ramassés à la main sur la côte normande.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
 <style>
-  :root { --goud: #c9a96e; }
+  :root {
+    --noir: #000;
+    --ivoire: #F3EFE6;
+    --sable: #9A8F7E;
+    --or: #C9A46A;
+    --or-clair: #E6D2A2;
+    --or-degrade: linear-gradient(100deg, #A8844A, #E8D3A0 45%, #B8935A 70%, #E0C58C);
+    --serif: "Cormorant Garamond", Georgia, serif;
+    --sans: "Jost", "Helvetica Neue", Arial, sans-serif;
+  }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { height: 100%; }
+  html { scroll-behavior: smooth; }
   body {
-    background: #000;
-    color: #fff;
-    font-family: "Cormorant Garamond", Georgia, serif;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-height: 100vh;
-    padding: 6vh 6vw;
-    text-align: center;
+    background: var(--noir);
+    color: var(--ivoire);
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
   }
-  picture img {
-    width: min(78vw, 820px);
-    height: auto;
-    display: block;
-    opacity: 0;
-    animation: verschijn 2.4s ease-out .2s forwards;
-  }
-  h1 {
-    margin-top: 5vh;
-    font-weight: 400;
-    font-size: clamp(2rem, 5vw, 3.4rem);
-    letter-spacing: .12em;
-    color: var(--goud);
-    background: linear-gradient(100deg, #a8844a, #e8d3a0 45%, #b8935a 70%, #e0c58c);
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; }
+  :focus-visible { outline: 1px solid var(--or-clair); outline-offset: 6px; }
+
+  .or {
+    background: var(--or-degrade);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
-    opacity: 0;
-    animation: verschijn 2s ease-out 1.2s forwards;
+    color: var(--or);
   }
-  p {
-    margin-top: 1.4em;
-    font-style: italic;
-    font-size: clamp(1rem, 2vw, 1.25rem);
-    color: rgba(255,255,255,.7);
-    letter-spacing: .04em;
-    opacity: 0;
-    animation: verschijn 2s ease-out 2s forwards;
+
+  /* ---------- en-tête ---------- */
+  .entete {
+    position: fixed; inset: 0 0 auto 0; z-index: 10;
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 1.6rem clamp(1.25rem, 4vw, 3.5rem);
+    background: linear-gradient(#000 30%, rgba(0,0,0,0));
   }
-  a { color: var(--goud); text-decoration: none; border-bottom: 1px solid rgba(201,169,110,.4); }
-  a:hover { border-color: var(--goud); }
-  @keyframes verschijn { to { opacity: 1; } }
+  .marque { font-size: 1.5rem; letter-spacing: .08em; text-decoration: none; }
+  .entete nav { display: flex; gap: clamp(1.1rem, 3vw, 2.6rem); }
+  .entete nav a {
+    font-family: var(--sans); font-weight: 300; font-size: .9rem; letter-spacing: .04em;
+    text-decoration: none; color: rgba(243,239,230,.75);
+  }
+  .entete nav a:hover { color: var(--or-clair); }
+
+  /* ---------- ouverture : la marée monte ---------- */
+  .ouverture {
+    min-height: 100vh; min-height: 100svh;
+    display: grid; place-items: center; align-content: center;
+    padding: 8rem 6vw 5rem; text-align: center;
+  }
+  .ouverture picture img {
+    width: min(86vw, 980px);
+    -webkit-mask-image: linear-gradient(to top, #000 0%, #000 var(--maree, 100%), transparent calc(var(--maree, 100%) + 8%));
+            mask-image: linear-gradient(to top, #000 0%, #000 var(--maree, 100%), transparent calc(var(--maree, 100%) + 8%));
+  }
+  .ouverture h1 {
+    margin-top: 3.2rem;
+    font-weight: 300;
+    font-size: clamp(3.4rem, 11vw, 8.5rem);
+    line-height: .9;
+    letter-spacing: .02em;
+  }
+  .ouverture p {
+    margin: 1.6rem auto 0; max-width: 30ch;
+    font-style: italic; font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+    color: rgba(243,239,230,.78);
+  }
+  @supports (animation-timeline: auto) or (mask-image: none) {
+    .js .ouverture picture img { animation: maree 3.2s cubic-bezier(.3,.1,.2,1) .2s both; }
+    .js .ouverture h1, .js .ouverture p { animation: apparait 1.6s ease-out both; }
+    .js .ouverture h1 { animation-delay: 2.2s; }
+    .js .ouverture p { animation-delay: 2.8s; }
+  }
+  @property --maree { syntax: "<percentage>"; inherits: false; initial-value: 100%; }
+  @keyframes maree { from { --maree: -8%; } to { --maree: 100%; } }
+  @keyframes apparait { from { opacity: 0; } to { opacity: 1; } }
+
+  /* ---------- collections ---------- */
+  .collection {
+    padding: clamp(5rem, 12vw, 10rem) clamp(1.25rem, 5vw, 4.5rem) clamp(3rem, 6vw, 5rem);
+    border-top: 1px solid rgba(201,164,106,.18);
+  }
+  .collection header {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+    gap: 1.5rem 4rem; align-items: end;
+    max-width: 82rem; margin: 0 auto clamp(3rem, 7vw, 6rem);
+  }
+  .collection h2 {
+    font-weight: 300; font-style: italic;
+    font-size: clamp(2.8rem, 8vw, 6.4rem); line-height: .95;
+  }
+  .collection header p { color: rgba(243,239,230,.72); max-width: 38ch; }
+
+  /* les œuvres posées comme des trouvailles sur le sable */
+  .estran {
+    list-style: none;
+    max-width: 82rem; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(12, 1fr);
+    column-gap: clamp(.75rem, 2vw, 2rem);
+    row-gap: clamp(2rem, 5vw, 4rem);
+  }
+  .estran li:nth-child(1) { grid-column: 1 / span 5; }
+  .estran li:nth-child(2) { grid-column: 7 / span 4; margin-top: 9rem; }
+  .estran li:nth-child(3) { grid-column: 2 / span 4; margin-top: -2rem; }
+  .estran li:nth-child(4) { grid-column: 7 / span 5; margin-top: 4rem; }
+  .estran.miroir { grid-auto-flow: dense; }
+  .estran.miroir li:nth-child(1) { grid-column: 7 / span 5; }
+  .estran.miroir li:nth-child(2) { grid-column: 2 / span 4; margin-top: 9rem; }
+  .estran.miroir li:nth-child(3) { grid-column: 7 / span 4; margin-top: -2rem; }
+  .estran.miroir li:nth-child(4) { grid-column: 1 / span 5; margin-top: 4rem; }
+
+  .oeuvre {
+    display: block; width: 100%; border: 0; background: none; color: inherit;
+    text-align: left; cursor: zoom-in; font: inherit;
+  }
+  .oeuvre img { width: 100%; height: auto; }
+  .estran figcaption { margin-top: .4rem; padding-left: 8%; }
+  .titre-oeuvre { font-style: italic; font-size: 1.35rem; }
+  .matiere {
+    display: block; font-family: var(--sans); font-weight: 300;
+    font-size: .82rem; letter-spacing: .03em; color: var(--sable);
+  }
+  .estran figure:hover .titre-oeuvre, .estran figure:focus-within .titre-oeuvre { color: var(--or-clair); }
+
+  /* ---------- l'artiste ---------- */
+  .artiste {
+    padding: clamp(6rem, 14vw, 12rem) clamp(1.25rem, 5vw, 4.5rem);
+    border-top: 1px solid rgba(201,164,106,.18);
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 34rem);
+    gap: 3rem 5rem; max-width: 82rem; margin: 0 auto;
+  }
+  .artiste h2 { font-weight: 300; font-size: clamp(2.4rem, 6vw, 4.6rem); line-height: 1; }
+  .artiste p + p { margin-top: 1.1em; }
+  .artiste .chut { color: var(--sable); font-size: 1.05rem; font-style: italic; }
+
+  /* ---------- contact : la carte de visite ---------- */
+  .contact {
+    padding: clamp(5rem, 12vw, 10rem) 1.25rem clamp(6rem, 12vw, 10rem);
+    display: grid; place-items: center;
+  }
+  .carte {
+    width: min(100%, 34rem); aspect-ratio: 85 / 55;
+    border: 1px solid rgba(201,164,106,.35);
+    display: grid; place-items: center; align-content: center; gap: .6rem;
+    text-align: center; padding: 2rem;
+  }
+  .carte img { width: 72%; opacity: .92; }
+  .carte .nom { font-size: clamp(1.6rem, 4vw, 2.2rem); letter-spacing: .1em; margin-top: .4rem; }
+  .carte a { font-family: var(--sans); font-weight: 300; font-size: .95rem; letter-spacing: .04em; text-decoration: none; border-bottom: 1px solid rgba(201,164,106,.45); }
+  .carte a:hover { color: var(--or-clair); border-color: var(--or-clair); }
+
+  footer {
+    padding: 2rem; text-align: center;
+    font-family: var(--sans); font-weight: 300; font-size: .8rem; color: var(--sable);
+  }
+
+  /* ---------- visionneuse ---------- */
+  dialog {
+    border: 0; padding: 0; background: transparent; color: var(--ivoire);
+    max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh;
+  }
+  dialog::backdrop { background: rgba(0,0,0,.94); }
+  dialog[open] { display: grid; place-items: center; }
+  dialog figure { display: grid; justify-items: center; gap: 1rem; padding: 4rem 1.25rem; }
+  dialog img { width: min(82vmin, 760px); }
+  dialog figcaption { text-align: center; }
+  dialog figcaption .titre-oeuvre { font-size: 1.8rem; }
+  .fermer {
+    position: absolute; top: 1.4rem; right: 1.6rem;
+    background: none; border: 0; color: var(--ivoire);
+    font-family: var(--sans); font-weight: 300; font-size: .9rem; letter-spacing: .04em; cursor: pointer;
+  }
+  .fermer:hover { color: var(--or-clair); }
+  dialog[open] img { animation: apparait .5s ease-out; }
+
+  /* ---------- petits écrans ---------- */
+  @media (max-width: 760px) {
+    .entete nav a.optionnel { display: none; }
+    .collection header, .artiste { grid-template-columns: 1fr; }
+    .estran, .estran.miroir { grid-template-columns: repeat(6, 1fr); }
+    .estran li:nth-child(n), .estran.miroir li:nth-child(n) { grid-row: auto; margin-top: 0; }
+    .estran li:nth-child(odd), .estran.miroir li:nth-child(odd) { grid-column: 1 / span 5; }
+    .estran li:nth-child(even), .estran.miroir li:nth-child(even) { grid-column: 2 / span 5; }
+  }
   @media (prefers-reduced-motion: reduce) {
-    picture img, h1, p { animation: none; opacity: 1; }
+    html { scroll-behavior: auto; }
+    .js .ouverture picture img, .js .ouverture h1, .js .ouverture p, dialog[open] img { animation: none; }
   }
 </style>
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <picture>
-    <source srcset="kust-wit.webp" type="image/webp">
-    <img src="kust-wit.png" alt="Getekende Normandische kust bij eb, met strandpalen en kliffen" width="1607" height="979">
-  </picture>
-  <h1>mapetite.nl</h1>
-  <p>Handgevonden schelpen van de Normandische kust — binnenkort hier.<br>
-     <a href="mailto:contact@mapetite.nl">contact@mapetite.nl</a></p>
+
+<header class="entete">
+  <a class="marque or" href="#">mapetite</a>
+  <nav aria-label="Navigation principale">
+    <a href="#naturels">Collections</a>
+    <a class="optionnel" href="#artiste">L’artiste</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section class="ouverture" aria-label="Accueil">
+    <picture>
+      <source srcset="kust-wit.webp" type="image/webp">
+      <img src="kust-wit.png" alt="La côte normande à marée basse, dessinée en blanc" width="1607" height="979">
+    </picture>
+    <h1 class="or">mapetite</h1>
+    <p>Des coquillages ramassés à la main sur la côte normande, devenus poissons et papillons.</p>
+  </section>
+
+  <section class="collection" id="naturels" aria-labelledby="t-naturels">
+    <header>
+      <h2 id="t-naturels" class="or">Les poissons naturels</h2>
+      <p>Les poissons de la Manche, tels qu’on les croise au large : le maquereau, le bar, la plie, le hareng.</p>
+    </header>
+    <ul class="estran">
+      <li><figure><button class="oeuvre" type="button"><img src="werk/naturels-1.svg" alt="Maquereau en coquillages blancs, gris et bleus" width="600" height="600"></button><figcaption><span class="titre-oeuvre">Le maquereau</span><span class="matiere">Coques, moules, bigorneau</span></figcaption></figure></li>
+      <li><figure><button class="oeuvre" type="button"><img src="werk/naturels-2.svg" alt="Bar en coquillages ivoire et sable" width="600" height="600"></button><figcaption><span class="titre-oeuvre">Le bar</span><span class="matiere">Coquilles Saint-Jacques, coques</span></figcaption></figure></li>
+      <li><figure><button class="oeuvre" type="button"><img src="werk/naturels-3.svg" alt="Plie aux taches dorées en coquillages" width="600" height="600"></button><figcaption><span class="titre-oeuvre">La plie</span><span class="matiere">Coques, bigorneaux dorés</span></figcaption></figure></li>
+      <li><figure><button class="oeuvre" type="button"><img src="werk/naturels-4.svg" alt="Hareng argenté en coquillages" width="600" height="600"></button><figcaption><span class="titre-oeuvre">Le hareng</span><span class="matiere">Coques blanches, moules</span></figcaption></figure></li>
+    </ul>
+  </section>
+
+  <section class="collection" id="ludiques" aria-labelledby="t-ludiques">
+    <header>
+      <h2 id="t-ludiques" class="or">Les poissons ludiques</h2>
+      <p>Des poissons qui n’existent pas encore : ronds, curieux, un peu de travers, toujours en mouvement.</p>
+    </header>
+    <ul class="estran miroir">
+      <li><figure><button class="oeuvre" type="button"><img src="werk/ludiques-1.svg" alt="Poisson tout rond en coquillages dorés" width="600" height="600"></button><figcaption><span class="titre-oeuvre">Le boudeur</span><span class="matiere">Coquilles Saint-Jacques, coques, moules</span></figcaption></figure></li>
+      <li><figure><button class="oeuvre" type="button"><img src="werk/ludiques-2.svg" alt="Poisson qui saute vers le haut, en coquilles Saint-Jacques" width="600" height="600"></button><figcaption><span class="titre-oeuvre">Saut de marée</span><span class="matiere">Coquilles Saint-Jacques</span></figcaption></figure></li>
+      <li><figure><button class="oeuvre" type="button"><img src="werk/ludiques-3.svg" alt="Petit poisson en coques et bigorneaux" width="600" height="600"></button><figcaption><span class="titre-oeuvre">Petit rêveur</span><span class="matiere">Coques, bigorneaux</span></figcaption></figure></li>
+      <li><figure><button class="oeuvre" type="button"><img src="werk/ludiques-4.svg" alt="Long poisson à grande queue en moules et coquilles" width="600" height="600"></button><figcaption><span class="titre-oeuvre">Le grand voyageur</span><span class="matiere">Moules, coquilles Saint-Jacques</span></figcaption></figure></li>
+    </ul>
+  </section>
+
+  <section class="collection" id="papillons" aria-labelledby="t-papillons">
+    <header>
+      <h2 id="t-papillons" class="or">Les papillons</h2>
+      <p>Deux ailes, parfaitement en miroir. Chaque coquillage trouve son jumeau sur l’autre aile.</p>
+    </header>
+    <ul class="estran">
+      <li><figure><button class="oeuvre" type="button"><img src="werk/papillons-1.svg" alt="Papillon doré en coquilles Saint-Jacques et coques" width="600" height="600"></button><figcaption><span class="titre-oeuvre">Papillon d’or</span><span class="matiere">Coquilles Saint-Jacques, coques, moules</span></figcaption></figure></li>
+      <li><figure><button class="oeuvre" type="button"><img src="werk/papillons-2.svg" alt="Papillon bleu-gris en coques et bigorneaux" width="600" height="600"></button><figcaption><span class="titre-oeuvre">Bleu de marée</span><span class="matiere">Coques, bigorneaux</span></figcaption></figure></li>
+      <li><figure><button class="oeuvre" type="button"><img src="werk/papillons-3.svg" alt="Papillon aux larges ailes dorées" width="600" height="600"></button><figcaption><span class="titre-oeuvre">Soleil d’août</span><span class="matiere">Coquilles Saint-Jacques</span></figcaption></figure></li>
+      <li><figure><button class="oeuvre" type="button"><img src="werk/papillons-4.svg" alt="Papillon des dunes en sable, or et ivoire" width="600" height="600"></button><figcaption><span class="titre-oeuvre">Papillon des dunes</span><span class="matiere">Moules, coques, bigorneaux</span></figcaption></figure></li>
+    </ul>
+  </section>
+
+  <section class="artiste" id="artiste" aria-labelledby="t-artiste">
+    <h2 id="t-artiste" class="or">L’artiste</h2>
+    <div>
+      <p>Mapetite marche le long de la côte normande à marée basse et ramasse chaque coquillage à la main.</p>
+      <p>Un par un, ils trouvent leur place dans les écailles d’un poisson ou dans l’aile d’un papillon. Aucune œuvre ne ressemble à une autre, parce qu’aucune marée ne laisse les mêmes coquillages.</p>
+      
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-label="Contact">
+    <div class="carte">
+      <img src="kust-wit.png" alt="" width="1607" height="979">
+      <span class="nom or">mapetite.nl</span>
+      <a href="mailto:contact@mapetite.nl">contact@mapetite.nl</a>
+    </div>
+  </section>
+</main>
+
+<footer>© mapetite · Normandie</footer>
+
+<dialog id="visionneuse" aria-label="Œuvre agrandie">
+  <button class="fermer" type="button">Fermer</button>
+  <figure>
+    <img src="" alt="">
+    <figcaption><span class="titre-oeuvre"></span><span class="matiere"></span></figcaption>
+  </figure>
+</dialog>
+
+<script>
+  const dlg = document.getElementById('visionneuse');
+  const dImg = dlg.querySelector('img');
+  const dTitre = dlg.querySelector('.titre-oeuvre');
+  const dMat = dlg.querySelector('.matiere');
+  document.querySelectorAll('.oeuvre').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const img = btn.querySelector('img');
+      dImg.src = img.src; dImg.alt = img.alt;
+      dTitre.textContent = btn.parentElement.querySelector('.titre-oeuvre').textContent;
+      dMat.textContent = btn.parentElement.querySelector('.matiere').textContent;
+      dlg.showModal();
+    });
+  });
+  dlg.querySelector('.fermer').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+</script>
 </body>
 </html>
