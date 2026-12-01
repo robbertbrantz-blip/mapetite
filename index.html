@@ -80,8 +80,8 @@
   .wolk img { width: 100%; height: auto; display: block; }
   .wolk span {
     position: absolute; left: var(--label-x, 50%); bottom: 100%; transform: translateX(-50%);
-    font-family: var(--sans); font-size: clamp(.82rem, 1.25vw, 1.25rem); letter-spacing: .08em;
-    color: var(--or-clair); white-space: nowrap; padding: 0 .6em .45em; line-height: 1;
+    font-family: var(--sans); font-size: var(--wolk-letter, 1rem); letter-spacing: .1em;
+    color: var(--or-clair); white-space: nowrap; padding: 0 .6em .7em; line-height: 1;
     transition: color .3s ease;
   }
   .wolk:hover span, .wolk:focus-visible span { color: #fff6d8; }
@@ -350,6 +350,7 @@
       const s = Math.max(r.width / IW, r.height / IH);
       const ox = (r.width - IW * s) * 0.5;
       const oy = (r.height - IH * s) * POS_Y;
+      tafereel.style.setProperty('--wolk-letter', Math.min(22, Math.max(13, 19 * s)) + 'px');
       wolken.forEach(w => {
         w.style.left = (ox + w.dataset.x * s) + 'px';
         w.style.top = (oy + w.dataset.y * s) + 'px';
