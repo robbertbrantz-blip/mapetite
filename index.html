@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mapetite — handgevonden schelpen van de Normandische kust</title>
+<meta name="description" content="Handgevonden schelpen van de kust van Normandië. Binnenkort meer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+  :root { --goud: #c9a96e; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    background: #000;
+    color: #fff;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 6vh 6vw;
+    text-align: center;
+  }
+  picture img {
+    width: min(78vw, 820px);
+    height: auto;
+    display: block;
+    opacity: 0;
+    animation: verschijn 2.4s ease-out .2s forwards;
+  }
+  h1 {
+    margin-top: 5vh;
+    font-weight: 400;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    letter-spacing: .12em;
+    color: var(--goud);
+    background: linear-gradient(100deg, #a8844a, #e8d3a0 45%, #b8935a 70%, #e0c58c);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    opacity: 0;
+    animation: verschijn 2s ease-out 1.2s forwards;
+  }
+  p {
+    margin-top: 1.4em;
+    font-style: italic;
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: rgba(255,255,255,.7);
+    letter-spacing: .04em;
+    opacity: 0;
+    animation: verschijn 2s ease-out 2s forwards;
+  }
+  a { color: var(--goud); text-decoration: none; border-bottom: 1px solid rgba(201,169,110,.4); }
+  a:hover { border-color: var(--goud); }
+  @keyframes verschijn { to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    picture img, h1, p { animation: none; opacity: 1; }
+  }
+</style>
+</head>
+<body>
+  <picture>
+    <source srcset="kust-wit.webp" type="image/webp">
+    <img src="kust-wit.png" alt="Getekende Normandische kust bij eb, met strandpalen en kliffen" width="1607" height="979">
+  </picture>
+  <h1>mapetite.nl</h1>
+  <p>Handgevonden schelpen van de Normandische kust — binnenkort hier.<br>
+     <a href="mailto:contact@mapetite.nl">contact@mapetite.nl</a></p>
+</body>
+</html>
