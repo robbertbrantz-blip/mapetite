@@ -52,9 +52,7 @@
     padding: 1.6rem clamp(1.25rem, 4vw, 3.5rem);
     background: linear-gradient(#000 30%, rgba(0,0,0,0));
   }
-  .marque { display: inline-flex; align-items: center; gap: .6em; font-family: var(--romain); font-size: 1.15rem; letter-spacing: .08em; text-decoration: none; text-transform: uppercase; }
-  .marque img { height: 1.55em; width: auto; flex: none; transform: translateY(-.06em); }
-  .entete { align-items: center; }
+  .marque { font-family: var(--romain); font-size: 1.15rem; letter-spacing: .08em; text-decoration: none; text-transform: uppercase; }
   .entete nav { display: flex; gap: clamp(1.1rem, 3vw, 2.6rem); }
   .entete nav a {
     font-family: var(--sans); font-weight: 300; font-size: .9rem; letter-spacing: .04em;
@@ -256,7 +254,7 @@
 <body>
 
 <header class="entete">
-  <a class="marque" href="#"><img src="sint-jacques.svg" alt="" width="68" height="54"><span class="or">mapetite.nl</span></a>
+  <a class="marque or" href="#">mapetite.nl</a>
   <nav aria-label="Hoofdmenu">
     <a href="#collecties">Collecties</a>
     <a class="optionnel" href="#over">Over</a>
