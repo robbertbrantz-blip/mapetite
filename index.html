@@ -63,13 +63,39 @@
     display: flex; flex-direction: column;
     padding: 5rem 0 clamp(1.5rem, 5vh, 3.5rem); text-align: center;
   }
-  .ouverture picture { display: block; flex: 1 1 auto; min-height: 0; }
+  .tafereel { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; }
+  .ouverture picture { display: block; height: 100%; }
   .ouverture picture img {
     display: block; width: 100%; height: 100%;
-    object-fit: cover; object-position: 50% 38%;
+    object-fit: cover; object-position: 50% 0%;
     -webkit-mask-image: linear-gradient(to top, #000 0%, #000 var(--maree, 100%), transparent calc(var(--maree, 100%) + 8%));
             mask-image: linear-gradient(to top, #000 0%, #000 var(--maree, 100%), transparent calc(var(--maree, 100%) + 8%));
   }
+  /* de drie wolken als menu */
+  .wolk { display: none; }
+  .js .wolk {
+    display: block; position: absolute; text-decoration: none;
+    animation: verschijn-wolk 1.6s ease-out 2.4s both, drijf var(--duur, 22s) ease-in-out var(--start, 0s) infinite alternate;
+  }
+  .wolk img { width: 100%; height: auto; display: block; }
+  .wolk span {
+    position: absolute; left: var(--label-x, 50%); bottom: calc(100% + .15em); transform: translateX(-50%);
+    font-family: var(--sans); font-size: clamp(.82rem, 1.25vw, 1.25rem); letter-spacing: .08em;
+    color: var(--or-clair); white-space: nowrap; padding: .35em .6em;
+    transition: color .3s ease;
+  }
+  .wolk:hover span, .wolk:focus-visible span { color: #fff6d8; }
+  .wolk:hover img, .wolk:focus-visible img { filter: brightness(1.08); }
+  .wolk:nth-child(1) { --duur: 24s; --start: -6s; --label-x: 42%; }
+  .wolk:nth-child(2) { --duur: 19s; --start: -11s; }
+  .wolk:nth-child(3) { --duur: 28s; --start: -3s; }
+  @keyframes drijf { from { translate: -1.4vw 0; } to { translate: 1.4vw -.3vw; } }
+  @keyframes verschijn-wolk { from { opacity: 0; } to { opacity: 1; } }
+
+  /* bovenmenu pas tonen als de wolken uit beeld zijn */
+  .js .entete nav { visibility: hidden; opacity: 0; transition: opacity .5s ease, visibility 0s .5s; }
+  .js.voorbij .entete nav { visibility: visible; opacity: 1; transition: opacity .5s ease; }
+
   .ouverture h1 {
     margin-top: clamp(1rem, 3.5vh, 2.6rem);
     padding: 0 1.25rem;
@@ -201,7 +227,8 @@
   /* staand scherm: tekening op volle breedte, niets afsnijden */
   @media (max-aspect-ratio: 1/1) {
     .ouverture { height: auto; min-height: 100svh; justify-content: center; }
-    .ouverture picture { flex: none; }
+    .tafereel { flex: none; }
+    .ouverture picture { height: auto; }
     .ouverture picture img { height: auto; }
   }
 
@@ -216,7 +243,7 @@
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .js .ouverture picture img, .js .ouverture h1, .js .ouverture p, dialog[open] img { animation: none; }
+    .js .ouverture picture img, .js .ouverture h1, .js .ouverture p, dialog[open] img, .js .wolk { animation: none; }
   }
 </style>
 <script>document.documentElement.classList.add('js');</script>
@@ -234,10 +261,17 @@
 
 <main>
   <section class="ouverture" aria-label="Welkom">
-    <picture>
-      <source srcset="kust-creme.webp" type="image/webp">
-      <img src="kust-creme.png" alt="De Normandische kust bij eb, getekend in crème" width="1607" height="979">
-    </picture>
+    <div class="tafereel">
+      <picture>
+        <source srcset="kust-zee.webp" type="image/webp">
+        <img src="kust-zee.png" alt="De Normandische kust bij eb, getekend in crème" width="1607" height="979">
+      </picture>
+      <nav class="wolken" aria-label="Menu in de lucht">
+        <a class="wolk" href="#collecties" data-x="52" data-y="108" data-w="828"><img src="wolk-1.png" alt="" width="828" height="192"><span>Collecties</span></a>
+        <a class="wolk" href="#over" data-x="566" data-y="178" data-w="589"><img src="wolk-2.png" alt="" width="589" height="84"><span>Over</span></a>
+        <a class="wolk" href="#contact" data-x="1046" data-y="248" data-w="513"><img src="wolk-3.png" alt="" width="513" height="50"><span>Contact</span></a>
+      </nav>
+    </div>
     <h1 class="or">mapetite.nl</h1>
     <p class="or">handgevonden &amp; gedecoupeerd</p>
   </section>
@@ -306,6 +340,30 @@
 </dialog>
 
 <script>
+  {
+    const tafereel = document.querySelector('.tafereel');
+    const beeld = tafereel.querySelector('picture img');
+    const wolken = [...tafereel.querySelectorAll('.wolk')];
+    const IW = 1607, IH = 979, POS_Y = 0;
+    const plaats = () => {
+      const r = tafereel.getBoundingClientRect();
+      const s = Math.max(r.width / IW, r.height / IH);
+      const ox = (r.width - IW * s) * 0.5;
+      const oy = (r.height - IH * s) * POS_Y;
+      wolken.forEach(w => {
+        w.style.left = (ox + w.dataset.x * s) + 'px';
+        w.style.top = (oy + w.dataset.y * s) + 'px';
+        w.style.width = (w.dataset.w * s) + 'px';
+      });
+    };
+    new ResizeObserver(plaats).observe(tafereel);
+    beeld.addEventListener('load', plaats);
+    plaats();
+    const io = new IntersectionObserver(([e]) => {
+      document.documentElement.classList.toggle('voorbij', !e.isIntersecting);
+    }, { rootMargin: '-25% 0px 0px 0px' });
+    io.observe(tafereel);
+  }
   const dlg = document.getElementById('visionneuse');
   const dImg = dlg.querySelector('img');
   const dTitre = dlg.querySelector('.titre-oeuvre');
