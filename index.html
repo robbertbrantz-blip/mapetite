@@ -59,27 +59,29 @@
 
   /* ---------- ouverture : la marée monte ---------- */
   .ouverture {
-    min-height: 100vh; min-height: 100svh;
-    display: flex; flex-direction: column; justify-content: center;
-    padding: 6rem 0 4rem; text-align: center;
+    height: 100vh; height: 100svh; min-height: 520px;
+    display: flex; flex-direction: column;
+    padding: 5rem 0 clamp(1.5rem, 5vh, 3.5rem); text-align: center;
   }
-  .ouverture picture, .ouverture picture img { display: block; width: 100%; }
+  .ouverture picture { display: block; flex: 1 1 auto; min-height: 0; }
   .ouverture picture img {
+    display: block; width: 100%; height: 100%;
+    object-fit: cover; object-position: 50% 60%;
     -webkit-mask-image: linear-gradient(to top, #000 0%, #000 var(--maree, 100%), transparent calc(var(--maree, 100%) + 8%));
             mask-image: linear-gradient(to top, #000 0%, #000 var(--maree, 100%), transparent calc(var(--maree, 100%) + 8%));
   }
   .ouverture h1 {
-    margin-top: clamp(2rem, 5vw, 3.6rem);
+    margin-top: clamp(1rem, 3.5vh, 2.6rem);
     padding: 0 1.25rem;
     font-family: var(--romain); font-weight: 500; text-transform: uppercase;
-    font-size: clamp(2.2rem, 7.5vw, 6rem);
+    font-size: clamp(2rem, min(7.5vw, 9vh), 6rem);
     line-height: 1;
     letter-spacing: .03em;
   }
   .ouverture p {
     margin: .6rem auto 0; padding: 0 1.25rem;
     font-family: var(--sans); font-weight: 400; text-transform: uppercase;
-    font-size: clamp(1rem, 2.6vw, 1.9rem); letter-spacing: .06em;
+    font-size: clamp(.95rem, min(2.6vw, 3.2vh), 1.9rem); letter-spacing: .06em;
   }
   @supports (animation-timeline: auto) or (mask-image: none) {
     .js .ouverture picture img { animation: maree 3.2s cubic-bezier(.3,.1,.2,1) .2s both; }
@@ -195,6 +197,13 @@
   }
   .fermer:hover { color: var(--or-clair); }
   dialog[open] img { animation: apparait .5s ease-out; }
+
+  /* staand scherm: tekening op volle breedte, niets afsnijden */
+  @media (max-aspect-ratio: 1/1) {
+    .ouverture { height: auto; min-height: 100svh; justify-content: center; }
+    .ouverture picture { flex: none; }
+    .ouverture picture img { height: auto; }
+  }
 
   /* ---------- petits écrans ---------- */
   @media (max-width: 760px) {
